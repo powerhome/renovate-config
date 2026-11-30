@@ -5,6 +5,7 @@
   "ghcr.io/astral-sh/uv": "orgs",
   "ghcr.io/berriai/litellm": "orgs",
   "ghcr.io/berriai/litellm-helm": "orgs",
+  "ghcr.io/berriai/litellm/chart/litellm": "orgs",
   "ghcr.io/clickhouse/clickhouse-cluster-helm": "orgs",
   "ghcr.io/clickhouse/clickhouse-operator": "orgs",
   "ghcr.io/clickhouse/clickhouse-operator-helm": "orgs",
