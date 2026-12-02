@@ -23,6 +23,7 @@
         "ghcr.io/astral-sh/uv",
         "ghcr.io/berriai/litellm",
         "ghcr.io/berriai/litellm-helm",
+        "ghcr.io/berriai/litellm/chart/litellm",
         "ghcr.io/clickhouse/clickhouse-cluster-helm",
         "ghcr.io/clickhouse/clickhouse-operator",
         "ghcr.io/clickhouse/clickhouse-operator-helm",

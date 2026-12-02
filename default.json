@@ -9,6 +9,7 @@
         "powerhome/renovate-config:dockerfile-dep-versions",
         "powerhome/renovate-config:os-package-versions",
         "powerhome/renovate-config:group-ruby-version",
+        "powerhome/renovate-config:group-playbook",
         "powerhome/renovate-config:add-labels",
         "powerhome/renovate-config:ignore-stalebot-action",
         "powerhome/renovate-config:percona-pxc-versions",
@@ -16,6 +17,7 @@
         "powerhome/renovate-config:ignore-reviewdog-action",
         "powerhome/renovate-config:ignore-software-managed-files",
         "powerhome/renovate-config:throttle-claude-code-action",
+        "powerhome/renovate-config:keep-gem-ranges",
         "powerhome/renovate-config:release-age(3)"
     ],
     "rangeStrategy": "pin",
