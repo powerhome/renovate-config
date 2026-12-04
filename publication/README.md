@@ -55,7 +55,7 @@ An Action without a matching GitHub Release may stop updating under this preset,
 
 ## Verification
 
-The fixtures exercise the installed Renovate implementation instead of duplicating its update logic. No dependency installation is required; `RENOVATE_ROOT` must point to an already-installed, pinned Renovate package directory. CI runs the Python and native Renovate fixtures and validates both presets using the official Renovate 44.198.0 image pinned by digest. The initial validation used 44.198.0, with relevant 44.204.0 source behavior checked separately.
+The fixtures exercise the installed Renovate implementation instead of duplicating its update logic. No dependency installation is required; `RENOVATE_ROOT` must point to an already-installed, pinned Renovate package directory. CI runs the Python fixtures directly on the runner, and runs the native Renovate fixtures and validates both presets in the official Renovate 45 image pinned by digest. The initial validation used 44.198.0, with relevant 44.204.0 source behavior checked separately.
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest publication/check_collector.py

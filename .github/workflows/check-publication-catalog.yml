@@ -31,24 +31,24 @@ permissions:
   contents: read
 
 jobs:
-  collector-fixtures:
+  python-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run collector protocol fixtures
         run: python3 -m unittest publication/check_collector.py
+      - name: Check generated publication allowlist
+        run: python3 bin/generate_publication_preset.py --check
 
   renovate-fixtures:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
-      image: renovate/renovate:44.198.0@sha256:15ee7727b68a54cae567171dcf14f279023c110da5825d85fdfb2b4c5751c5aa
+      image: renovate/renovate:45.9.1@sha256:b4063f9d066b7b2e53be1af9d0c49a8adfc85cc3ebb4676b37f8bad54543a3f0
       options: --user 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check generated publication allowlist
-        run: python3 bin/generate_publication_preset.py --check
       - name: Validate Renovate presets
         run: renovate-config-validator publication-age-containers.json publication-age-actions.json
       - name: Exercise container publication behavior
