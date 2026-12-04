@@ -38,6 +38,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run collector protocol fixtures
         run: python3 -m unittest publication/check_collector.py
+      - name: Check generated publication allowlist
+        run: python3 bin/generate_publication_preset.py --check
 
   renovate-fixtures:
     runs-on: ubuntu-latest
@@ -47,8 +49,6 @@ jobs:
       options: --user 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check generated publication allowlist
-        run: python3 bin/generate_publication_preset.py --check
       - name: Validate Renovate presets
         run: renovate-config-validator publication-age-containers.json publication-age-actions.json
       - name: Exercise container publication behavior
