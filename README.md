@@ -245,16 +245,16 @@ Do not name a hand-maintained workflow with the `managed-` prefix: Renovate will
 Usage: `"extends": ["github>powerhome/renovate-config:ignore-software-managed-files"]`
 
 ## throttle-claude-code-action
-Batches `anthropics/claude-code-action` updates into a single PR that Renovate only opens on the first of the month.
+Batches `anthropics/claude-code-action` updates and lets Renovate open a PR any time on Saturday or Sunday in the repository's configured timezone. The `default` preset uses `America/New_York`.
 
-Upstream ships patch releases most days, so without this every repo using the action gets a near-daily PR for a version bump nobody reviews. Updates are not ignored — they just arrive monthly instead of continuously. Major updates still get their own PR, and any repo that wants a bump sooner can rebase the open PR or run Renovate manually.
+Upstream ships patches most days. A full weekend gives hosted Renovate multiple chances to pick up releases without opening a PR for every patch. Major updates still get their own PR. To request an update sooner, check its box under **Awaiting Schedule** on the Dependency Dashboard.
 
 Usage: `"extends": ["github>powerhome/renovate-config:throttle-claude-code-action"]`
 
 ## group-github-actions
 Groups all GitHub Actions updates in a repo into a single PR.
 
-`anthropics/claude-code-action` is excluded, so it keeps the monthly group from `throttle-claude-code-action`. The built-in `group:githubArtifactActions` group from `config:best-practices` is absorbed into this one.
+`anthropics/claude-code-action` is excluded, so it keeps its own group and weekend schedule from `throttle-claude-code-action`. The built-in `group:githubArtifactActions` group from `config:best-practices` is absorbed into this one.
 
 Usage: `"extends": ["github>powerhome/renovate-config:group-github-actions"]`
 
