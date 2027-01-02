@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
-      image: renovate/renovate:45.16.3@sha256:ae353579628a94649f0fe2869099a5846acb19bc915ff008d06b80395665a0ba
+      image: renovate/renovate:45.60.2@sha256:50fa1eb61906a5d26692988326e86339e2edc8d169de8c08e13063bfdcec440c
       options: --user 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
